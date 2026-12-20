@@ -50,6 +50,14 @@
     const cnt = document.getElementById("cnt"), bbar = document.getElementById("bbar");
     const m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
     PAGES.forEach((p, i) => { const o = document.createElement("option"); o.value = i; o.textContent = p.label; sel.appendChild(o); });
+    function preload(i) {
+      [i + 1, i + 2, i - 1].forEach(k => {
+        if (k >= 0 && k < PAGES.length) {
+          const im = new Image();
+          im.src = PAGES[k].src;
+        }
+      });
+    }
     function render() {
       sel.value = idx;
       cnt.textContent = `${idx + 1} / ${PAGES.length}`;
@@ -58,6 +66,7 @@
       bbar.style.display = mode === "single" ? "flex" : "none";
       if (mode === "single") {
         app.innerHTML = `<img class="page-img" src="${PAGES[idx].src}" alt="${PAGES[idx].label}">`;
+        preload(idx);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         app.innerHTML = PAGES.map(p => `<img class="page-img" loading="lazy" src="${p.src}" alt="${p.label}">`).join("");
